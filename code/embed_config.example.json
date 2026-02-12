@@ -1,0 +1,24 @@
+{
+  "input_fasta_dir": "../data/my_hosts_fasta",
+  "output_dir": "../runs/hosts_blocks24",
+  "recursive": false,
+  "fasta_suffixes": [
+    ".fasta",
+    ".fa",
+    ".fna"
+  ],
+  "window_size": 8192,
+  "overlap": 2048,
+  "embed": {
+    "model": "evo2_7b",
+    "layer": "blocks.24",
+    "max_length": 8192,
+    "stride": 6144,
+    "window_batch_size": 4,
+    "dna_only": true,
+    "use_mixed_precision": false,
+    "allow_tf32": true,
+    "device": "cuda"
+  },
+  "pooled_embedding_path_template": "{output_dir}/{sample_id}/full_sequence__blocks.24.pt"
+}
